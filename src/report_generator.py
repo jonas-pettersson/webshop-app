@@ -47,7 +47,7 @@ LAGERRAPPORT_FIELDS = {
     'SKU': 'SKU',
     'ProductTitle': 'Product title',
     'CategorySKUT': 'Category (SKUT)',
-    'Category': 'Category',
+    'Category': 'Packningskategori',
     'RegularPrice': 'Regular price',
     'ItemsSold': 'Items sold',
     'Stock': 'Stock',

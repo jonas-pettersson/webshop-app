@@ -58,14 +58,15 @@ class TestInventoryReportProcessing:
 
     @pytest.fixture
     def sample_product_export(self):
-        """Create sample product export data."""
+        """Create sample product export data (already processed by load_product_export)."""
         return pd.DataFrame({
             'SKU': ['#BR_001#', '#M_025#', '#BK_042#'],
             'Name': ['Bread Product', 'Food Product', 'Book Product'],
             'Regular price': [10.50, 25.00, 15.99],
             'Stock': [100, 50, 25],
             'Tax status': ['taxable', 'taxable', 'taxable'],
-            'Tax class': ['standard', 'reduzierter-preis', 'standard']
+            'Tax class': ['standard', 'reduzierter-preis', 'standard'],
+            'Packningskategori': ['Bröd_div', 'Mat_div', 'Böcker']
         })
 
     @pytest.fixture
@@ -103,7 +104,7 @@ class TestInventoryReportProcessing:
 
         # Check expected columns
         expected_cols = [
-            'SKU', 'Product title', 'Category (SKUT)', 'Category',
+            'SKU', 'Product title', 'Category (SKUT)', 'Packningskategori',
             'Regular price', 'Items sold', 'Stock', 'Tax class',
             'Total sales', 'Total tax'
         ]
@@ -173,7 +174,8 @@ class TestInventoryReportProcessing:
             'Regular price': [10.50, None],  # Second price is NaN
             'Stock': [100, 50],
             'Tax status': ['taxable', 'taxable'],
-            'Tax class': ['standard', 'standard']
+            'Tax class': ['standard', 'standard'],
+            'Packningskategori': ['Bröd_div', 'Mat_div']
         })
 
         # Only include matching products in report
@@ -229,7 +231,7 @@ class TestInventoryReportWithRealData:
 
         # Check required columns present
         required_cols = [
-            'SKU', 'Product title', 'Category (SKUT)', 'Category',
+            'SKU', 'Product title', 'Category (SKUT)', 'Packningskategori',
             'Regular price', 'Items sold', 'Stock', 'Tax class',
             'Total sales', 'Total tax'
         ]

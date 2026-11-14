@@ -62,7 +62,7 @@ def prepare_lagerrapport_data(
         - SKU
         - Product title
         - Category (SKUT) [sales area from mapping]
-        - Category [from products report]
+        - Packningskategori [from product export]
         - Regular price
         - Items sold
         - Stock
@@ -96,7 +96,7 @@ def prepare_lagerrapport_data(
         'SKU',
         'Product title',
         'Category (SKUT)',
-        'Category',
+        'Packningskategori',
         'Regular price',
         'Items sold',
         'Stock',

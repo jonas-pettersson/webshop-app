@@ -281,14 +281,22 @@ def load_product_export(file_obj: BinaryIO) -> pd.DataFrame:
         file_obj: File object containing CSV data
 
     Returns:
-        DataFrame with columns: SKU, Name, Regular price, Stock, Tax status, Tax class
+        DataFrame with columns: SKU, Name, Regular price, Stock, Tax status, Tax class, Packningskategori
     """
-    columns = ['SKU', 'Name', 'Regular price', 'Stock', 'Tax status', 'Tax class']
+    columns = ['SKU', 'Name', 'Regular price', 'Stock', 'Tax status', 'Tax class',
+               'Attribute 1 name', 'Attribute 1 value(s)']
     df = _read_columns(file_obj, {c: c for c in columns}, 'wc-product-export.csv')
     df['SKU'] = _clean_sku(df['SKU'])
     df['Name'] = _decode_html(df['Name'])
     df['Regular price'] = _to_number(df['Regular price'])
-    return df
+
+    # Extract packing category from attribute (all products have it in Attribute 1)
+    df['Packningskategori'] = df.apply(
+        lambda row: row['Attribute 1 value(s)'] if row['Attribute 1 name'] == 'packn_kategori' else '',
+        axis=1
+    )
+
+    return df.drop(columns=['Attribute 1 name', 'Attribute 1 value(s)'])
 
 
 # WooCommerce Analytics exports the sales report in the admin user's language.

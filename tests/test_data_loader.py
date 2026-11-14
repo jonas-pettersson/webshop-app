@@ -135,7 +135,7 @@ class TestLoadProductExport:
             df = load_product_export(f)
 
         # Check expected columns (order may vary)
-        expected_cols = ['SKU', 'Name', 'Regular price', 'Stock', 'Tax status', 'Tax class']
+        expected_cols = ['SKU', 'Name', 'Regular price', 'Stock', 'Tax status', 'Tax class', 'Packningskategori']
         assert set(df.columns) == set(expected_cols)
 
         # Check data loaded
@@ -157,9 +157,9 @@ class TestLoadProductExport:
         # Create test CSV with German notation (commas)
         test_csv = tmp_path / "test_german.csv"
         test_csv.write_text(
-            'SKU,Name,Regular price,Stock,Tax status,Tax class\n'
-            '#TEST1#,Product 1,"12,50",10,taxable,standard\n'
-            '#TEST2#,Product 2,"5,99",5,taxable,reduced\n'
+            'SKU,Name,Regular price,Stock,Tax status,Tax class,Attribute 1 name,Attribute 1 value(s)\n'
+            '#TEST1#,Product 1,"12,50",10,taxable,standard,packn_kategori,Test_Cat1\n'
+            '#TEST2#,Product 2,"5,99",5,taxable,reduced,packn_kategori,Test_Cat2\n'
         )
 
         # Load with German notation
@@ -173,9 +173,9 @@ class TestLoadProductExport:
         # Create test CSV with English notation (dots)
         test_csv_en = tmp_path / "test_english.csv"
         test_csv_en.write_text(
-            'SKU,Name,Regular price,Stock,Tax status,Tax class\n'
-            '#TEST1#,Product 1,12.50,10,taxable,standard\n'
-            '#TEST2#,Product 2,5.99,5,taxable,reduced\n'
+            'SKU,Name,Regular price,Stock,Tax status,Tax class,Attribute 1 name,Attribute 1 value(s)\n'
+            '#TEST1#,Product 1,12.50,10,taxable,standard,packn_kategori,Test_Cat1\n'
+            '#TEST2#,Product 2,5.99,5,taxable,reduced,packn_kategori,Test_Cat2\n'
         )
 
         # Load with English notation

@@ -84,7 +84,8 @@ def test_skus_are_stripped_and_numeric_skus_work():
     assert list(products['ArticleNumber']) == ['#A#', '12345']
 
     export = load_product_export(_csv(
-        'SKU,Name,Regular price,Stock,Tax status,Tax class\n12345,y,"2,50",1,taxable,\n'))
+        'SKU,Name,Regular price,Stock,Tax status,Tax class,Attribute 1 name,Attribute 1 value(s)\n'
+        '12345,y,"2,50",1,taxable,,packn_kategori,Test_Category\n'))
     assert export['SKU'].iloc[0] == '12345'
     assert export['Regular price'].iloc[0] == 2.5
 
@@ -147,9 +148,9 @@ def test_german_sales_report_loads_like_english():
 def test_german_sales_report_gives_same_lagerrapport_data(templates_dir):
     from src.pipeline import prepare_inventory
 
-    catalog = ('SKU,Name,Regular price,Stock,Tax status,Tax class\n'
-               '#M_006#,Julmust,2.5,3,taxable,reduzierter-preis\n'
-               '#BR_010#,Kex &amp; Kakor,3,0,taxable,\n')
+    catalog = ('SKU,Name,Regular price,Stock,Tax status,Tax class,Attribute 1 name,Attribute 1 value(s)\n'
+               '#M_006#,Julmust,2.5,3,taxable,reduzierter-preis,packn_kategori,Mat_div\n'
+               '#BR_010#,Kex &amp; Kakor,3,0,taxable,,packn_kategori,Kakor\n')
     english = prepare_inventory(_csv(catalog), _sales_csv('en'), templates_dir)
     german = prepare_inventory(_csv(catalog), _sales_csv('de'), templates_dir)
 
@@ -163,7 +164,8 @@ def test_html_entities_are_decoded():
     assert list(df['Category']) == ['Dryck-Getränke', 'Kakor&Kex - Kekse']
 
     catalog = load_product_export(_csv(
-        'SKU,Name,Regular price,Stock,Tax status,Tax class\n#A#,Ljus &amp; Tändstickor,1,1,taxable,\n'))
+        'SKU,Name,Regular price,Stock,Tax status,Tax class,Attribute 1 name,Attribute 1 value(s)\n'
+        '#A#,Ljus &amp; Tändstickor,1,1,taxable,,packn_kategori,Hem_div\n'))
     assert catalog['Name'].iloc[0] == 'Ljus & Tändstickor'
 
 
