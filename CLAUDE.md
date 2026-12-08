@@ -42,8 +42,19 @@ webshop-app/
 │   ├── config.toml               # Streamlit settings
 │   └── secrets.toml              # Password (not in git; see secrets.toml.example)
 ├── requirements.txt              # Pinned runtime dependencies (used by Streamlit Cloud)
-└── requirements-dev.txt          # + pytest
+├── requirements-dev.txt          # + pytest
+└── tools/
+    └── Formatera packlista.xlsm  # Standalone VBA utility (see below)
 ```
+
+### Standalone Utilities
+
+**tools/Formatera packlista.xlsm** - Macro-enabled Excel workbook for post-processing packing lists
+
+- **Purpose:** Apply conditional formatting to generated packing lists (outside the automatic pipeline)
+- **Usage:** Desktop Excel only; click button, select a packlista.xlsx file
+- **Macro:** `FormateraPacklista` opens a file dialog (`.xlsx` filter), applies `FormatConditions` (bold, background color), saves the file, shows completion message
+- **Not part of the web app** - separate tool for manual use after download
 
 ### Module Responsibilities
 

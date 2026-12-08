@@ -84,6 +84,23 @@ See [QUICKSTART.md](QUICKSTART.md) for detailed instructions.
 
 Visit the deployed application: [svenska-kyrkan-webshop-reports.streamlit.app](https://svenska-kyrkan-webshop-reports.streamlit.app/)
 
+## Formatting Utility
+
+The repository includes a standalone Excel utility for post-processing packing lists:
+
+**📁 `tools/Formatera packlista.xlsm`**
+
+This macro-enabled workbook applies conditional formatting to generated packing lists to improve readability.
+
+**How to use:**
+1. Open `Formatera packlista.xlsm` in desktop Excel (Excel Online does not support macros)
+2. Enable macros when prompted
+3. Click the **"Formatera packlista"** button
+4. Select the packing list file (`.xlsx`) you want to format
+5. The macro will open the file, apply formatting, save it, and show a completion message
+
+**Note:** This is a separate post-processing step, not part of the automatic report generation. Use it after downloading individual packing lists from the web app if you need enhanced formatting.
+
 ## Testing
 
 ```bash
